@@ -1,45 +1,45 @@
 # opencode-skills
 
-个人 opencode / Claude Code 技能集，主打中文场景：科研项目申请书写作、论文分析与可视化、网页调研、工作流诊断等。每个 skill 同时提供英文版（`SKILL.md`）与中文版（`SKILL_CN.md`）。
+A collection of personal skills for opencode / Claude Code, built around Chinese-language workflows: scientific grant proposals, paper analysis and visualization, web research, workflow diagnostics, and more. Each skill ships with both an English version (`SKILL.md`) and a Chinese version (`SKILL_CN.md`).
 
-## 目录
+## Skills
 
-| Skill | 功能 | 触发示例 |
+| Skill | Purpose | Trigger examples |
 |---|---|---|
-| [magnifier](skills/magnifier) | 分析 opencode 本地会话记录，量化"绕弯子"信号（重试返工、上下文膨胀、token 浪费、重复劳动、环节瓶颈），产出诊断报告与新 skill 草案 | "分析工作流" / "回顾最近会话" / "magnifier" |
+| [magnifier](skills/magnifier) | Analyzes local opencode session records and quantifies "detour" signals (retries and rework, context bloat, token waste, duplicated effort, bottleneck stages); produces a diagnostic report and a draft skill | "analyze my workflow" / "review recent sessions" / "magnifier" |
 
-> 更多 skill 持续添加中，欢迎关注。
+> More skills are being added — follow the repo to stay updated.
 
-## 安装
+## Installation
 
-将 `skills/` 下的 skill 目录复制到你的技能目录：
+Copy the skill directory under `skills/` into your skills directory:
 
-- **opencode**：`D:\opencode\config\opencode\skills\<name>\`
-- **Claude Code**：`~/.claude/skills/<name>/`
+- **opencode**: `D:\opencode\config\opencode\skills\<name>\`
+- **Claude Code**: `~/.claude/skills/<name>/`
 
-例如 magnifier：
+Example for magnifier:
 
 ```bash
 git clone https://github.com/Parker-xia/opencode-skills.git
 # Windows / opencode
 copy opencode-skills\skills\magnifier D:\opencode\config\opencode\skills\magnifier
-# 或 Claude Code
+# or Claude Code
 copy opencode-skills\skills\magnifier %USERPROFILE%\.claude\skills\magnifier
 ```
 
-重启你的助手即可识别新 skill。
+Restart your agent to pick up the new skill.
 
-## 结构约定
+## Structure
 
-每个 skill 目录下：
+Each skill directory contains:
 
-- `SKILL.md` — 英文版（主文件，助手读取）
-- `SKILL_CN.md` — 中文版（人读）
+- `SKILL.md` — English version (primary; read by the agent)
+- `SKILL_CN.md` — Chinese version (for human reading)
 
-## 许可
+## License
 
-MIT License（待添加，见下方说明）。
+MIT License. See [LICENSE](LICENSE).
 
-## 贡献
+## Contributing
 
-欢迎提 issue / PR，提交新 skill 时请同时提供 `SKILL.md`（英文）与 `SKILL_CN.md`（中文）。
+Issues and PRs welcome. When submitting a new skill, please include both `SKILL.md` (English) and `SKILL_CN.md` (Chinese).
