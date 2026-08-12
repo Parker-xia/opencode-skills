@@ -1,32 +1,32 @@
 ---
 name: magnifier
-description: 用中文触发"分析工作流/绕弯子/工作流进化/回顾最近会话/magnifier"。分析 opencode 本地数据库中的会话记录，量化绕弯子信号（重试返工、上下文膨胀、token 浪费、重复劳动、环节瓶颈），产出诊断报告与新 skill 草案。手动触发，分段确认，只读不写 skill 文件。
+description: Analyze workflows / detect detours / workflow evolution / review recent sessions / magnifier. Reviews session records in the local opencode database, quantifies detour signals (retries and rework, context bloat, token waste, duplicated effort, bottleneck stages), and produces a diagnostic report plus a draft skill. Manually triggered, confirmed in stages, read-only (never writes skill files).
 ---
 
 # magnifier
 
-把 opencode 本地数据库里的会话记录"放大镜"式审一遍，找出做事绕弯子的地方，判断工作流是否有进化空间，最终产出**诊断报告 + skill 草案**（人工确认后落地）。
+Reviews the session records in the local opencode database under a "magnifying glass" to find places where work went around in circles, judge whether the workflow has room to evolve, and finally produces a **diagnostic report + skill draft** (applied only after human confirmation).
 
-## 铁律
+## Iron rules
 
-- **只读**：本 skill 只查询 `opencode db`，**绝不允许**直接修改任何 skill 文件或配置。改进落地一律以报告中的草案为准，由用户确认后手动应用。
-- **分段确认**：阶段 1（量化指标）跑完必须停下来给用户看，确认后才进入阶段 2（LLM 解读 + 起草）。全程最多停这一次。
-- **数据为准**：任何结论必须能追溯到具体会话/查询结果，禁止凭印象编造绕弯子事例。
+- **Read-only**: this skill only queries `opencode db` and is **never allowed** to directly modify any skill file or configuration. Improvements are always delivered as drafts in the report and applied manually by the user after confirmation.
+- **Stage confirmation**: stage 1 (quantitative metrics) must stop and show the user, and only after confirmation may stage 2 (LLM interpretation + drafting) begin. At most one such pause for the whole run.
+- **Data-driven**: every conclusion must trace back to a concrete session/query result; fabricating detour examples from memory is forbidden.
 
-## 阶段 0：准备与范围
+## Stage 0: preparation and scope
 
-1. 确定数据库路径：`opencode db path`
-2. 确定时间窗口天数 `D`（默认 **30**；用户可指定，如 `magnifier 7`）。开始时间戳：
+1. Determine the database path: `opencode db path`
+2. Determine the time-window length in days `D` (default **30**; the user may specify, e.g. `magnifier 7`). Window start timestamp:
    ```sql
    SELECT (strftime('%s','now')*1000 - <D>*86400000) AS window_start_ms
    ```
-3. 汇报范围：窗口内会话数、总 token、总 cost。数据不足（如 < 3 个会话）时明确告知用户样本量小，结论仅作参考。
+3. Report scope: number of sessions in the window, total tokens, total cost. If the sample is too small (e.g. fewer than 3 sessions), tell the user explicitly that conclusions are for reference only.
 
-## 阶段 1：量化指标采集（SQL）
+## Stage 1: quantitative metric collection (SQL)
 
-逐条运行以下查询（`opencode db "<SQL>" --format tsv`）。用 `<W>` 代指窗口开始时间戳（毫秒）。**json_extract 依赖 SQLite JSON1，opencode 内置支持，已验证可用。**
+Run each query below (`opencode db "<SQL>" --format tsv`). Use `<W>` for the window start timestamp (milliseconds). **json_extract relies on the SQLite JSON1 extension, which opencode supports out of the box (verified).**
 
-### 1.1 会话总览（每会话一行，倒序）
+### 1.1 Session overview (one row per session, descending)
 
 ```sql
 SELECT s.id, substr(s.title,1,40) AS title, s.directory,
@@ -40,7 +40,7 @@ WHERE s.time_created >= <W> AND s.time_archived IS NULL
 ORDER BY s.time_created DESC;
 ```
 
-### 1.2 工具调用分布
+### 1.2 Tool call distribution
 
 ```sql
 SELECT json_extract(data,'$.tool') AS tool, count(*) AS n
@@ -49,7 +49,7 @@ WHERE json_extract(data,'$.type')='tool' AND session_id IN (SELECT id FROM sessi
 GROUP BY tool ORDER BY n DESC;
 ```
 
-### 1.3 失败与重试（状态为 error 的工具调用）
+### 1.3 Failures and retries (tool calls whose state is error)
 
 ```sql
 SELECT session_id, substr((SELECT title FROM session WHERE id=session_id),1,30) AS title,
@@ -60,9 +60,9 @@ WHERE json_extract(data,'$.type')='tool' AND json_extract(data,'$.state.status')
 GROUP BY session_id, tool ORDER BY err_n DESC;
 ```
 
-单会话错误率（错误调用/全部调用）用于横向比较，可在结果中手工计算。
+Per-session error rate (error calls / all calls) can be computed by hand from the results for cross-comparison.
 
-### 1.4 重复编辑同一文件（返工信号）
+### 1.4 Repeated edits to the same file (rework signal)
 
 ```sql
 SELECT session_id, json_extract(data,'$.state.input.filePath') AS fp, count(*) AS n
@@ -76,7 +76,7 @@ HAVING n >= 3
 ORDER BY n DESC;
 ```
 
-### 1.5 token 效率（浪费信号：reasoning 占比 vs 文本产出）
+### 1.5 Token efficiency (waste signal: reasoning share vs text produced)
 
 ```sql
 SELECT s.id, substr(s.title,1,30) AS title,
@@ -89,7 +89,7 @@ WHERE s.time_created >= <W> AND s.time_archived IS NULL
 ORDER BY total DESC;
 ```
 
-### 1.6 重复劳动（同一目录会话数与 token 累积）
+### 1.6 Duplicated effort (sessions per directory and accumulated tokens)
 
 ```sql
 SELECT directory, count(*) AS n, sum(tokens_input+tokens_output+tokens_reasoning) AS total_tokens
@@ -98,7 +98,7 @@ WHERE time_created >= <W> AND time_archived IS NULL
 GROUP BY directory ORDER BY n DESC;
 ```
 
-### 1.7 环节瓶颈（skill 实际被调用过哪些）
+### 1.7 Bottleneck stages (which skills were actually invoked)
 
 ```sql
 SELECT json_extract(data,'$.state.input.name') AS skill_name, count(*) AS n
@@ -108,7 +108,7 @@ WHERE json_extract(data,'$.type')='tool' AND json_extract(data,'$.tool')='skill'
 GROUP BY skill_name ORDER BY n DESC;
 ```
 
-### 1.8 瓶颈环节的会话节奏（可选，定位"高 token 低产出"步骤）
+### 1.8 Session pacing of bottleneck stages (optional; locate "high token, low output" steps)
 
 ```sql
 SELECT session_id, count(*) AS n
@@ -118,47 +118,47 @@ WHERE json_extract(data,'$.type')='step-start'
 GROUP BY session_id ORDER BY n DESC;
 ```
 
-### 呈现与确认
+### Presentation and confirmation
 
-把以上结果整理成紧凑表格向用户呈现，并给出初步红旗标注。判定阈值为参考值：
+Tidy the results into compact tables for the user with preliminary red-flag annotations. Reference thresholds:
 
-| 信号 | 阈值 |
+| Signal | Threshold |
 |---|---|
-| 重试 | 同会话 error 工具调用 ≥ 2 次 |
-| 返工 | 同文件 edit/write ≥ 3 次 |
-| token 浪费 | reasoning_pct > 50% 且 text_n 少（< 10） |
-| 上下文膨胀 | compact 标记为 YES，或单会话 token 异常大 |
-| 重复劳动 | 同目录会话 ≥ 5 且累计 token 靠前 |
+| Retry | >= 2 error tool calls in one session |
+| Rework | >= 3 edit/write to the same file |
+| Token waste | reasoning_pct > 50% and few text messages (< 10) |
+| Context bloat | compact flagged YES, or a single session with unusually many tokens |
+| Duplicated effort | >= 5 sessions in the same directory and tokens rank high |
 
-**然后用提问工具请用户确认**是否进入阶段 2，并让用户指定报告文件路径（**默认：`E:\opencode\magnifier\magnifier-report-<YYYY-MM-DD>.md`**，用户另有约定目录时按约定）。
+**Then use the question tool to ask the user whether to proceed to stage 2, and ask the user to specify the report file path (default: `E:\opencode\magnifier\magnifier-report-<YYYY-MM-DD>.md`; use the user's preferred directory if one is agreed).**
 
-## 阶段 2：LLM 解读 + 起草
+## Stage 2: LLM interpretation + drafting
 
-用户确认后：
+After the user confirms:
 
-1. **读重点会话原文**：从阶段 1 的异常会话中挑 2~5 个最值得深挖的，用 `opencode export <session_id>` 导出，找出具体的绕弯子链条（例如：某文件被反复 edit → 报错 → 换写法重试 → 最终仍回退）。
-2. **盘点现有 skill**：列出 `D:\opencode\config\opencode\skills/*/SKILL.md` 与 `~/.claude/skills/*/SKILL.md` 的 name + description（用 `Get-ChildItem` + `read` frontmatter），判断哪些环节本应有 skill 覆盖却没有，或现有 skill 边界与本次暴露的痛点不匹配。
-3. **逐维根因分析**：对每个命中信号，回答"为什么绕弯"：是上下文管理问题、prompt/计划问题、skill 覆盖缺口、还是任务本身碎片化。
-4. **起草**：
-   - **新 skill**：给出完整 SKILL.md 草案（frontmatter name/description + 正文），遵循 opencode skill 规范（name 小写连字符、description 第三人称、含触发词）。
-   - **改进已有 skill**：指明改哪段、怎么改、为什么。
-   - **行动建议**：可操作习惯类建议（何时该开新会话、何时该用哪个 skill、何时该 /clear）。
+1. **Read the key session transcripts**: pick the 2-5 most suspicious sessions from stage 1 and export them with `opencode export <session_id>`; find concrete detour chains (e.g. a file edited repeatedly -> error -> retried with a different approach -> eventually reverted anyway).
+2. **Inventory existing skills**: list the name + description of `D:\opencode\config\opencode\skills/*/SKILL.md` and `~/.claude/skills/*/SKILL.md` (via `Get-ChildItem` + reading the frontmatter); determine which stages should have had skill coverage but do not, or whose existing skill boundaries do not match the pain points surfaced this run.
+3. **Root-cause analysis per dimension**: for each hit signal, answer "why the detour": is it a context-management problem, a prompt/planning problem, a skill-coverage gap, or the task itself being fragmented.
+4. **Draft**:
+   - **New skill**: give a complete SKILL.md draft (frontmatter name/description + body), following the opencode skill conventions (lowercase hyphenated name, third-person description, including trigger words).
+   - **Improve existing skill**: specify which part to change, how, and why.
+   - **Action advice**: actionable habit-level advice (when to open a new session, when to use which skill, when to /clear).
 
-## 阶段 3：落盘报告
+## Stage 3: write the report
 
-把五章完整写入阶段 1 确认的报告文件：
+Write the complete five chapters into the report file confirmed in stage 1:
 
-1. **量化指标总览**（阶段 1 表格，附红旗标注）
-2. **重点会话清单**（含深挖出的具体绕弯子链条）
-3. **根因分析**（逐信号归因）
-4. **skill 改进与新增草案**（完整 SKILL.md 草案 + 改进 diff 描述）
-5. **行动建议**（操作级建议）
+1. **Quantitative overview** (stage 1 tables with red-flag annotations)
+2. **Key session list** (including the specific detour chains dug out)
+3. **Root-cause analysis** (attribution per signal)
+4. **Skill improvements and new drafts** (complete SKILL.md drafts + improvement diff descriptions)
+5. **Action advice** (operational-level suggestions)
 
-最后明确告知用户：**报告已写好，改动需人工应用**——skill 文件与配置请自行按草案修改（或让另一个会话应用），本 skill 保持只读。
+Finally tell the user clearly: **the report is written; changes must be applied manually** — apply skill files and configuration yourself per the drafts (or have another session apply them). This skill stays read-only.
 
-## 注意事项
+## Notes
 
-- `opencode db` 输出中文可能乱码，重定向到文件用 `Read` 工具查看可避免截断。
-- 时间戳均为毫秒（Unix ms）；窗口过滤用 `time_created >= <W>`。
-- 会话可能被归档（`time_archived`），默认排除。
-- 若某条查询报错（如缺少 JSON 函数），降级为读取 `opencode export` 原始 JSON 手工统计，并把问题记入报告。
+- `opencode db` output may garble Chinese characters; redirect to a file and view with the `Read` tool to avoid truncation.
+- Timestamps are in milliseconds (Unix ms); filter the window with `time_created >= <W>`.
+- Sessions may be archived (`time_archived`); excluded by default.
+- If a query errors (e.g. missing JSON functions), fall back to reading `opencode export` raw JSON and counting by hand, and record the problem in the report.
