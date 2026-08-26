@@ -1,6 +1,6 @@
 ---
 name: research-refs
-description: Tidy messy pasted citation text into uniformly formatted references. Trigger: "clean up references" / "format these citations" / "messy citations" / "organize these references". Splits pasted blocks into entries, parses fields, verifies/fills in via Crossref/PubMed, auto-deduplicates, asks for target format, and outputs a clean list (chat + optional file). Supports all document types (journal/conference/book/patent/thesis/web/standard), auto-detects and annotates type, supports Chinese references, normalizes English authors to "SURNAME Initials". Never fabricates fields; unresolvable entries are flagged for manual handling.
+description: 'Tidy messy pasted citation text into uniformly formatted references. Trigger: "clean up references" / "format these citations" / "messy citations" / "organize these references". Splits pasted blocks into entries, parses fields, verifies/fills in via Crossref/PubMed, auto-deduplicates, asks for target format, and outputs a clean list (chat + optional file). Supports all document types (journal/conference/book/patent/thesis/web/standard), auto-detects and annotates type, supports Chinese references, normalizes English authors to "SURNAME Initials". Never fabricates fields; unresolvable entries are flagged for manual handling.'
 ---
 
 # research-refs
