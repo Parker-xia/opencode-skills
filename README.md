@@ -7,6 +7,7 @@ A collection of personal skills for opencode / Claude Code, built around Chinese
 | Skill | Purpose | Trigger examples |
 |---|---|---|
 | [magnifier](skills/magnifier) | Analyzes local opencode session records and quantifies "detour" signals (retries and rework, context bloat, token waste, duplicated effort, bottleneck stages); produces a diagnostic report and a draft skill | "analyze my workflow" / "review recent sessions" / "magnifier" |
+| [research-refs](skills/research-refs) | Tidies messy pasted citation text into uniformly formatted references: split into entries, parse fields, verify/fill via Crossref/PubMed, auto-deduplicate, ask for target format (GB/T/APA/Vancouver), output clean list. Supports all document types and Chinese references | "clean up references" / "format these citations" / "messy citations" |
 
 > More skills are being added — follow the repo to stay updated.
 
