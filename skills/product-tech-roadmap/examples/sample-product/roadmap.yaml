@@ -1,0 +1,41 @@
+title: "DocPilot — technical roadmap"
+one_liner: "An AI workspace that answers from a team's own documents, with citations."
+
+levels:
+  - id: L0
+    kind: zoom
+    title: "Product context"
+    spec: l0-context.yaml
+    claim: "Ops staff ask questions; the Answer Engine is the moat that turns documents into cited answers."
+    parent: null
+    zoom_into: [engine]
+
+  - id: L1
+    kind: zoom
+    title: "System architecture"
+    spec: l1-architecture.yaml
+    claim: "Three core services share one state layer and one LLM dependency; Query & Answer is the one to open."
+    parent: {level: L0, id: engine}
+    zoom_into: [query]
+
+  - id: L2
+    kind: zoom
+    title: "Answer pipeline"
+    spec: l2-pipeline.yaml
+    claim: "Every answer runs retrieve → rerank → generate → cite, and returns top passages instead of guessing."
+    parent: {level: L1, id: query}
+    zoom_into: [retrieve]
+
+  - id: L3
+    kind: zoom
+    title: "Retrieval module"
+    spec: l3-retrieval.yaml
+    claim: "Two retrieval paths are fused by rank, not score, so either path can fail without breaking the answer."
+    parent: {level: L2, id: retrieve}
+
+  - id: P
+    kind: phases
+    title: "Phased plan"
+    spec: phases.yaml
+    claim: "MVP proves cited answers on one corpus; V1 proves multi-tenant; V2 proves automation. Mobile stays out."
+    parent: null

@@ -1,0 +1,17 @@
+# Shared style for the DocPilot example. One file, four levels.
+venue: generic
+font: helvetica
+type_scale: 1.1
+
+roles:
+  input: grey.light       # users, actors, raw input
+  encoder: blue.light     # product surfaces and channels
+  core: orange.light      # capabilities, services, the moat
+  memory: red.light       # state, data stores, caches
+  temporal: gold.light    # async, scheduled, time-indexed
+  aux: teal.pale          # third-party services and external dependencies
+  neutral: grey.pale      # infrastructure and support
+  output: green.soft      # artifacts, outcomes, predictions
+  loss: red.soft          # risks, SLOs, blockers
+
+symbols: {}

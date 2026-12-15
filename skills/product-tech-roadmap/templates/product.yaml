@@ -1,0 +1,28 @@
+# Shared style for every level of one product roadmap.
+#
+# Reference this file from each level spec with:
+#     paper: product.yaml
+#
+# The engine merges venue / font / type_scale / roles / symbols from here.
+# Keep `width` in the level specs: the engine does not merge it, and a level
+# may legitimately need a wider canvas.
+
+venue: generic
+font: helvetica
+type_scale: 1.1
+
+# Product semantics, stable across every level. If you change a family here,
+# it changes everywhere -- which is the point. The comments are the contract:
+# a reader should be able to learn the colour key once and keep it.
+roles:
+  input: grey.light       # users, actors, raw input
+  encoder: blue.light     # product surfaces and channels
+  core: orange.light      # capabilities, services, the moat
+  memory: red.light       # state, data stores, caches
+  temporal: gold.light    # async, scheduled, time-indexed
+  aux: teal.pale          # third-party services and external dependencies
+  neutral: grey.pale      # infrastructure and support
+  output: green.soft      # artifacts, outcomes, predictions
+  loss: red.soft          # risks, SLOs, blockers
+
+symbols: {}

@@ -1,0 +1,65 @@
+# P -- the phased roadmap. One glance: what ships when, which assumption each
+# phase proves, and what is deliberately not being built.
+#
+# This is a scope instrument, not a feature wishlist. Every phase must carry
+# one risk it retires; the last column keeps the "not now" list visible so the
+# scope does not quietly grow.
+figure:
+  id: phases
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 16
+
+panels:
+  - id: mvp
+    title: "MVP - weeks 0-8"
+    title_italic: false
+    frame: dashed
+    fill: blue.pale
+    body:
+      - {id: m1, text: "Thin slice", role: input}
+      - {id: m2, text: "Core capability", role: core}
+      - {id: m3, text: "Manual eval set", role: neutral}
+
+  - id: v1
+    title: "V1 - weeks 9-18"
+    title_italic: false
+    frame: dashed
+    fill: orange.pale
+    body:
+      - {id: v1a, text: "Multi-tenant", role: encoder}
+      - {id: v1b, text: "Quality + feedback", role: core}
+      - {id: v1c, text: "Usage billing", role: neutral}
+      - {id: v1d, text: "First integration", role: encoder}
+
+  - id: v2
+    title: "V2 - weeks 19-30"
+    title_italic: false
+    frame: dashed
+    fill: green.pale
+    body:
+      - {id: v2a, text: "Automation", role: core}
+      - {id: v2b, text: "Enterprise option", role: encoder}
+      - {id: v2c, text: "Tuned quality", role: core}
+
+  - id: later
+    title: "Not now"
+    title_italic: false
+    frame: dashed
+    frame_color: grey.mid
+    body:
+      - {id: n1, text: "Mobile App", role: neutral, dash: true}
+      - {id: n2, text: "Marketplace", role: neutral, dash: true}
+      - {id: n3, text: "Custom models", role: neutral, dash: true}
+
+edges:
+  - {from: mvp, to: v1, label: "value proven", lw: box}
+  - {from: v1, to: v2, label: "scale proven", lw: box}
+
+caption: >-
+  \textbf{Each phase buys down one risk.} The MVP proves the core value on one
+  thin slice; V1 proves it survives real tenants and integrations; V2 proves it
+  scales. The last column is out of scope on purpose.

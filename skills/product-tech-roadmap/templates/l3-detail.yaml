@@ -1,0 +1,75 @@
+# L3 -- the concrete module. One glance: the interface, the real components,
+# the hard step, and the numbers that make the choice defensible.
+#
+# Use L3 only where the decision is contested or risky (build-vs-buy, model
+# choice, a latency budget, a data contract). A product does not need L3 for
+# every box in L2.
+figure:
+  id: l3-detail
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 10
+
+panels:
+  - id: in
+    title: "Interface in"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: req, text: "Request object", role: input}
+      - {id: filters, text: "Tenant + filters", role: input}
+
+  - id: module
+    title: "The Component"
+    title_italic: false
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - group:
+          id: paths
+          frame: region
+          frame_color: orange.deep
+          body:
+            - row:
+                gap: 6
+                body:
+                  - {id: path_a, text: "Path A", role: core}
+                  - {id: path_b, text: "Path B", role: core}
+      - {id: fuse, text: "Fuse & select", role: core, bold: true}
+      - {id: topk, text: "Top-k output", role: core}
+
+  - id: out
+    title: "Interface out"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: result, text: "Ranked result", role: output}
+      - {id: meta, text: "Scores + provenance", role: output}
+
+  - id: risk
+    title: "Risks & SLO"
+    title_italic: false
+    frame: dashed
+    fill: red.pale
+    body:
+      - {text: "p95 < target", role: loss}
+      - {text: "lag < budget", role: loss}
+      - {text: "fallback path", role: loss, dash: true}
+
+edges:
+  - {from: req.e, to: paths.w, color: black}
+  - {from: path_a.s, to: fuse.n, color: core, lw: box}
+  - {from: path_b.s, to: fuse.n, color: core, lw: box}
+  - {from: fuse.s, to: topk.n, color: core, lw: box}
+  - {from: topk.e, to: result.w, color: output}
+  - {from: topk.e, to: meta.w, color: output, route: bus, bend: 7}
+
+caption: >-
+  \textbf{Name the interface before naming the vendor.} The module takes a
+  request and tenant filters, runs two independent paths, fuses and selects,
+  and returns a ranked result with provenance. The risk column carries the
+  numbers the choice must meet and the fallback if it misses them.

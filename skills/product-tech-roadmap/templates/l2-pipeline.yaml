@@ -1,0 +1,89 @@
+# L2 -- one subsystem, opened up. One glance: the stages inside the service,
+# the branch that handles failure, and where the hard step is.
+#
+# Start from the service that L1 marked "detail: L2-....yaml". Replace the
+# stage labels with the real ones; keep the fallback branch, because the
+# failure path is what makes a product roadmap honest.
+figure:
+  id: l2-pipeline
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 12
+
+panels:
+  - id: input
+    title: "Input"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: request, text: "Request", role: input}
+      - {id: context, text: "Tenant context", role: input}
+
+  - id: prepare
+    title: "Prepare"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: auth, text: "Auth & quota", role: encoder}
+      - {id: rewrite, text: "Normalise input", role: encoder}
+
+  - id: core
+    title: "Core Path -> L3"
+    title_italic: false
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - group:
+          id: steps
+          frame: region
+          frame_color: orange.deep
+          gap: 4
+          body:
+            - {id: step1, text: "Step 1", role: core}
+            - {id: step2, text: "Step 2 (hard part)", role: core, bold: true,
+               caption: "detail: L3-detail.yaml"}
+            - {id: step3, text: "Step 3", role: core}
+            - {id: step4, text: "Assemble result", role: core}
+
+  - id: guard
+    title: "Guardrails"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: check, text: "Policy check", role: temporal}
+      - {id: safety, text: "Safety filter", role: temporal}
+      - {id: fallback, text: "Fallback result", role: neutral, dash: true,
+         caption: "on low confidence"}
+
+  - id: output
+    title: "Output"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: result, text: "Result + sources", role: output}
+      - {id: feedback, text: "Feedback event", role: output}
+
+edges:
+  - {from: input, to: prepare, color: grey.deep}
+  - {from: prepare, to: core, color: orange.deep, lw: box}
+  - {from: core, to: guard, color: orange.deep, lw: box}
+  - {from: guard, to: output, color: grey.deep}
+  - {from: safety.s, to: fallback.n, color: red.deep, dash: true, lw: thin}
+
+legend:
+  corner: sw
+  dir: row
+  items:
+    - {text: "flow", color: grey.deep, kind: arrow}
+    - {text: "core path", color: orange.deep, kind: arrow}
+    - {text: "fallback", color: red.deep, kind: dashed}
+
+caption: >-
+  \textbf{The happy path has a named failure path.} A request is normalised,
+  runs through the core steps, passes a policy and safety check, and returns a
+  result with sources. When the check is uncertain the product returns a
+  fallback instead of guessing. The bold step is the one L3 specifies.

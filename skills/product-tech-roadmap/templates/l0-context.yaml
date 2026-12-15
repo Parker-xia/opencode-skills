@@ -1,0 +1,80 @@
+# L0 -- product context. One glance: who it serves, what they touch, the
+# capabilities that create value, and what the capability depends on.
+#
+# This is the coarsest level. Every box should be a phrase a non-engineer
+# understands. The bold box is the moat; the level below zooms into it.
+#
+# Copy this file, rename the boxes, then set `zoom_into` for the same ids in
+# roadmap.yaml. Keep the canvas at width: 720 unless you have a reason not to.
+figure:
+  id: l0-context
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 16
+
+panels:
+  - id: users
+    title: "Users & Jobs"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: primary, text: "Primary User", role: input}
+      - {id: secondary, text: "Secondary User", role: input}
+      - {id: admin, text: "Admin / Buyer", role: input}
+
+  - id: surfaces
+    title: "Product Surface"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: web, text: "Web UI", role: encoder}
+      - {id: mobile, text: "Mobile UI", role: encoder}
+      - {id: api, text: "Public API", role: encoder}
+
+  - id: capabilities
+    title: "Core Capabilities"
+    title_italic: false
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - {id: intake, text: "Data Intake", role: core}
+      - {id: engine, text: "Core Engine", role: core, bold: true,
+         caption: "detail: L1-architecture.yaml"}
+      - {id: deliver, text: "Delivery", role: core}
+      - {id: learn, text: "Feedback Loop", role: core}
+
+  - id: platform
+    title: "Platform & Dependencies"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: store, text: "Primary Store", role: memory}
+      - {id: queue, text: "Queue / Jobs", role: temporal}
+      - {id: vendor, text: "Third-party API", role: aux}
+      - {id: obs, text: "Observability", role: neutral}
+
+edges:
+  - {from: users, to: surfaces, color: grey.deep}
+  - {from: surfaces, to: capabilities, color: orange.deep, label: "requests", lw: box}
+  - {from: capabilities, to: platform, color: grey.deep, label: "state + calls", lw: box}
+
+legend:
+  corner: sw
+  dir: row
+  items:
+    - {text: "flow", kind: arrow, color: grey.deep}
+    - {text: "actors", kind: swatch, color: grey.light}
+    - {text: "our product", kind: swatch, color: orange.light}
+    - {text: "state", kind: swatch, color: red.light}
+    - {text: "external", kind: swatch, color: teal.pale}
+    - {text: "support", kind: swatch, color: grey.pale}
+
+caption: >-
+  \textbf{One product, four capabilities.} Users touch a surface; the surface
+  calls three capabilities that create the value; all of them read and write
+  shared state and call third-party services. The bold capability is the moat
+  and is detailed at the next level.

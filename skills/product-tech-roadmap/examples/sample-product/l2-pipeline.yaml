@@ -1,0 +1,86 @@
+# L2 -- DocPilot answer pipeline, with a named fallback.
+figure:
+  id: l2-pipeline
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 12
+
+panels:
+  - id: input
+    title: "Input"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: request, text: "User question", role: input}
+      - {id: context, text: "Tenant context", role: input}
+
+  - id: prepare
+    title: "Prepare"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: auth, text: "Auth & quota", role: encoder}
+      - {id: rewrite, text: "Normalise query", role: encoder}
+
+  - id: core
+    title: "Answer Path -> L3"
+    title_italic: false
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - group:
+          id: steps
+          frame: region
+          frame_color: orange.deep
+          gap: 4
+          body:
+            - {id: retrieve, text: "Retrieve chunks", role: core, bold: true,
+               caption: "detail: l3-retrieval.yaml"}
+            - {id: rerank, text: "Rerank", role: core}
+            - {id: assemble, text: "Assemble prompt", role: core}
+            - {id: generate, text: "Generate answer", role: core}
+            - {id: cite, text: "Attach citations", role: core}
+
+  - id: guard
+    title: "Guardrails"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: policy, text: "Policy check", role: temporal}
+      - {id: safety, text: "Safety filter", role: temporal}
+      - {id: fallback, text: "Top passages + low confidence", role: neutral,
+         dash: true, caption: "on low confidence"}
+
+  - id: output
+    title: "Output"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: answer, text: "Answer + sources", role: output}
+      - {id: feedback, text: "Feedback event", role: output}
+
+edges:
+  - {from: input, to: prepare, color: grey.deep}
+  - {from: prepare, to: core, color: orange.deep, lw: box}
+  - {from: core, to: guard, color: orange.deep, lw: box}
+  - {from: guard, to: output, color: grey.deep}
+  - {from: safety.s, to: fallback.n, color: red.deep, dash: true, lw: thin}
+
+legend:
+  corner: sw
+  dir: row
+  items:
+    - {text: "flow", kind: arrow, color: grey.deep}
+    - {text: "core path", kind: arrow, color: orange.deep}
+    - {text: "fallback", kind: dashed, color: red.deep}
+
+caption: >-
+  \textbf{The happy path has a named fallback.} A question is normalised, runs
+  through retrieval, reranking, generation and citation, then passes a policy
+  and safety check. When the check is uncertain the product returns the top
+  passages with a low-confidence mark instead of guessing. The bold step is
+  specified at L3.

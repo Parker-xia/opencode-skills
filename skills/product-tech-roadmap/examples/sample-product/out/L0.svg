@@ -1,0 +1,58 @@
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' width='720pt' height='152.6pt' viewBox='0 0 720 152.6'>
+<defs><marker id='a0' markerWidth='7.613' markerHeight='7.613' refX='6.613' refY='0' orient='auto' markerUnits='strokeWidth' viewBox='-3.807 -3.807 7.613 7.613'><path d='M0,-3.307 L6.613,0 L0,3.307 Z' fill='#7F7F7F'/></marker><marker id='a1' markerWidth='12.022' markerHeight='12.022' refX='11.022' refY='0' orient='auto' markerUnits='strokeWidth' viewBox='-6.011 -6.011 12.022 12.022'><path d='M0,-5.511 L11.022,0 L0,5.511 Z' fill='#C55A11'/></marker><marker id='a2' markerWidth='12.022' markerHeight='12.022' refX='11.022' refY='0' orient='auto' markerUnits='strokeWidth' viewBox='-6.011 -6.011 12.022 12.022'><path d='M0,-5.511 L11.022,0 L0,5.511 Z' fill='#7F7F7F'/></marker><marker id='a3' markerWidth='7.613' markerHeight='7.613' refX='6.613' refY='0' orient='auto' markerUnits='strokeWidth' viewBox='-3.807 -3.807 7.613 7.613'><path d='M0,-3.307 L6.613,0 L0,3.307 Z' fill='#7F7F7F'/></marker></defs>
+<rect x='0' y='0' width='720' height='152.6' fill='#FFFFFF'/>
+<rect x='2' y='15.35' width='76.761' height='83.95' rx='5' ry='5' fill='none' stroke='#A6A6A6' stroke-width='0.36' stroke-linejoin='round' stroke-dasharray='3.2,2.2'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='40.38' y='9.012' font-size='9.35' font-weight='bold' text-anchor='middle' xml:space='preserve'>Users &amp; Jobs</text></g>
+<rect x='10' y='23.35' width='60.761' height='16.65' rx='2.6' ry='2.6' fill='#E7E6E6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='40.38' y='34.48' font-size='8.25' text-anchor='middle' xml:space='preserve'>Ops Staff</text></g>
+<rect x='10' y='49' width='60.761' height='16.65' rx='2.6' ry='2.6' fill='#E7E6E6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='40.38' y='60.13' font-size='8.25' text-anchor='middle' xml:space='preserve'>Team Admin</text></g>
+<rect x='10' y='74.65' width='60.761' height='16.65' rx='2.6' ry='2.6' fill='#E7E6E6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='40.38' y='85.78' font-size='8.25' text-anchor='middle' xml:space='preserve'>Compliance</text></g>
+<rect x='193.393' y='15.35' width='74.219' height='83.95' rx='5' ry='5' fill='none' stroke='#A6A6A6' stroke-width='0.36' stroke-linejoin='round' stroke-dasharray='3.2,2.2'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='230.503' y='9.012' font-size='9.35' font-weight='bold' text-anchor='middle' xml:space='preserve'>Product Surface</text></g>
+<rect x='204.474' y='23.35' width='52.057' height='16.65' rx='2.6' ry='2.6' fill='#DEEBF7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='230.503' y='34.48' font-size='8.25' text-anchor='middle' xml:space='preserve'>Web UI</text></g>
+<rect x='204.474' y='49' width='52.057' height='16.65' rx='2.6' ry='2.6' fill='#DEEBF7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='230.503' y='60.13' font-size='8.25' text-anchor='middle' xml:space='preserve'>Slack App</text></g>
+<rect x='204.474' y='74.65' width='52.057' height='16.65' rx='2.6' ry='2.6' fill='#DEEBF7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='230.503' y='85.78' font-size='8.25' text-anchor='middle' xml:space='preserve'>Public API</text></g>
+<rect x='382.244' y='15.35' width='105.859' height='120.3' rx='5' ry='5' fill='#FDF2E9' stroke='#C55A11' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='9.012' font-size='9.35' font-weight='bold' text-anchor='middle' xml:space='preserve'>Core Capabilities</text></g>
+<rect x='390.244' y='23.35' width='89.859' height='16.65' rx='2.6' ry='2.6' fill='#FBE5D6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='34.48' font-size='8.25' text-anchor='middle' xml:space='preserve'>Document Intake</text></g>
+<rect x='390.244' y='49' width='89.859' height='16.65' rx='2.6' ry='2.6' fill='#FBE5D6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='60.13' font-size='8.25' font-weight='bold' text-anchor='middle' xml:space='preserve'>Answer Engine</text></g>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='75.118' font-size='7.7' text-anchor='middle' xml:space='preserve'>detail: l1-architecture.yaml</text></g>
+<rect x='390.244' y='85.35' width='89.859' height='16.65' rx='2.6' ry='2.6' fill='#FBE5D6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='96.48' font-size='8.25' text-anchor='middle' xml:space='preserve'>Shared Workspace</text></g>
+<rect x='390.244' y='111' width='89.859' height='16.65' rx='2.6' ry='2.6' fill='#FBE5D6' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='435.174' y='122.13' font-size='8.25' text-anchor='middle' xml:space='preserve'>Feedback Loop</text></g>
+<rect x='602.734' y='15.35' width='115.266' height='135.25' rx='5' ry='5' fill='none' stroke='#A6A6A6' stroke-width='0.36' stroke-linejoin='round' stroke-dasharray='3.2,2.2'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='9.012' font-size='9.35' font-weight='bold' text-anchor='middle' xml:space='preserve'>Platform &amp; Dependencies</text></g>
+<rect x='629.302' y='23.35' width='62.13' height='16.65' rx='2.6' ry='2.6' fill='#F8D7D7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='34.48' font-size='8.25' text-anchor='middle' xml:space='preserve'>Postgres</text></g>
+<rect x='629.302' y='49' width='62.13' height='16.65' rx='2.6' ry='2.6' fill='#F8D7D7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='60.13' font-size='8.25' text-anchor='middle' xml:space='preserve'>Vector DB</text></g>
+<rect x='629.302' y='74.65' width='62.13' height='16.65' rx='2.6' ry='2.6' fill='#F8D7D7' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='85.78' font-size='8.25' text-anchor='middle' xml:space='preserve'>Object Store</text></g>
+<rect x='629.302' y='100.3' width='62.13' height='16.65' rx='2.6' ry='2.6' fill='#E6F6FC' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='111.43' font-size='8.25' text-anchor='middle' xml:space='preserve'>LLM Service</text></g>
+<rect x='629.302' y='125.95' width='62.13' height='16.65' rx='2.6' ry='2.6' fill='#E6F6FC' stroke='#000000' stroke-width='0.36' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='660.367' y='137.08' font-size='8.25' text-anchor='middle' xml:space='preserve'>OCR Service</text></g>
+<path d='M78.761,57.325 L193.393,57.325' fill='none' stroke='#7F7F7F' stroke-width='0.6' stroke-linejoin='miter' stroke-linecap='butt' marker-end='url(#a0)'/>
+<path d='M267.612,57.325 L324.928,57.325 L324.928,75.5 L382.244,75.5' fill='none' stroke='#C55A11' stroke-width='0.36' stroke-linejoin='miter' stroke-linecap='butt' marker-end='url(#a1)'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#C55A11'><text x='328.778' y='69.03' font-size='7.7' text-anchor='start' xml:space='preserve'>questions</text></g>
+<path d='M488.103,75.5 L545.418,75.5 L545.418,82.975 L602.734,82.975' fill='none' stroke='#7F7F7F' stroke-width='0.36' stroke-linejoin='miter' stroke-linecap='butt' marker-end='url(#a2)'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#7F7F7F'><text x='549.269' y='81.856' font-size='7.7' text-anchor='start' xml:space='preserve'>state + calls</text></g>
+<path d='M7,141.75 L20,141.75' fill='none' stroke='#7F7F7F' stroke-width='0.6' marker-end='url(#a3)'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='23' y='144.368' font-size='7.7' text-anchor='start' xml:space='preserve'>flow</text></g>
+<rect x='39.891' y='138.67' width='13' height='6.16' rx='1.2' ry='1.2' fill='#E7E6E6' stroke='#000000' stroke-width='0.19' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='55.891' y='144.368' font-size='7.7' text-anchor='start' xml:space='preserve'>actors</text></g>
+<rect x='80.058' y='138.67' width='13' height='6.16' rx='1.2' ry='1.2' fill='#FBE5D6' stroke='#000000' stroke-width='0.19' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='96.058' y='144.368' font-size='7.7' text-anchor='start' xml:space='preserve'>our product</text></g>
+<rect x='138.204' y='138.67' width='13' height='6.16' rx='1.2' ry='1.2' fill='#F8D7D7' stroke='#000000' stroke-width='0.19' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='154.204' y='144.368' font-size='7.7' text-anchor='start' xml:space='preserve'>state</text></g>
+<rect x='174.098' y='138.67' width='13' height='6.16' rx='1.2' ry='1.2' fill='#E6F6FC' stroke='#000000' stroke-width='0.19' stroke-linejoin='round'/>
+<g font-family='Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif' fill='#000000'><text x='190.098' y='144.368' font-size='7.7' text-anchor='start' xml:space='preserve'>external</text></g>
+</svg>
