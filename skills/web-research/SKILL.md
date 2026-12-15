@@ -80,6 +80,8 @@ description: 中文网页调研与信息检索。用中文触发：搜一下/查
 - 同一域名累计 2 次 403/404：**熔断该域**，停止继续猜该站的同类 URL；改用搜索引擎、结构化数据库（如 CrossRef/PubMed/ClinicalTrials）、作者主页或机构镜像。
 - 429：记录限流并退避；退避后仍失败则换数据源，禁止对同一 API 并行轰炸。
 - Transport error：先判断是否全局网络问题（同时段其他主机也失败才走 `clash-failover`）；仅单主机失败则按上表换源，不要重复点同一地址。
+  - 同一并行批次里同一域名出现 2 次 transport error（例：`caiso.com/todays-outlook/supply` 与 `/demand` 同秒失败）即视为该域不可用，本会话不再重试该域任何 URL；只有多域同时 transport error 才判全局网络。
+- 并行 webfetch 每批 ≤ 5 个 URL；同批部分成功部分失败时，不自动重试失败项，先按域名记录状态再换源。
 - 每个来源记录状态：`verified / partial / blocked / unavailable`；最终结论必须保留"不可获取"项，不得悄悄丢弃。学术/权威内容尤其要写清"该站未公开、无法核实"，而不是留白。
 
 对应到升级阶梯：webfetch 首次失败进入第 2 步前先记下该域名失败次数；域名已被熔断时，直接从第 3/4 步换渠道，不再回到第 1 步试同站其他 URL。
