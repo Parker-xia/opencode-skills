@@ -1,0 +1,95 @@
+# L1 -- system architecture. One glance: what services exist, what talks to
+# what, and where state lives. This is the level an engineer reviews.
+#
+# Keep the number of boxes around a dozen. Details belong in L2, not here.
+# The orange panel is the capability L0 called the moat; the caption under its
+# key service points at the L2 file that opens it up.
+figure:
+  id: l1-architecture
+  width: 720
+
+paper: product.yaml
+
+layout: row
+gap: 14
+
+panels:
+  - id: clients
+    title: "Clients"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: web, text: "Web Client", role: input}
+      - {id: mobile, text: "Mobile Client", role: input}
+      - {id: api, text: "Partner API", role: input}
+
+  - id: edge
+    title: "Edge & Identity"
+    title_italic: false
+    frame: dashed
+    body:
+      - {id: cdn, text: "CDN / cache", role: neutral}
+      - {id: gw, text: "API Gateway", role: encoder}
+      - {id: auth, text: "Auth & Tenancy", role: encoder}
+
+  - id: services
+    title: "Core Services"
+    title_italic: false
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - {id: ingest, text: "Ingestion", role: core}
+      - {id: query, text: "Query & Answer", role: core, bold: true,
+         caption: "detail: L2-pipeline.yaml"}
+      - {id: workspace, text: "Workspace", role: core}
+      - {id: billing, text: "Billing", role: neutral}
+
+  - id: resources
+    title: "State & External"
+    title_italic: false
+    frame: dashed
+    body:
+      - group:
+          id: state
+          title: "Our state"
+          title_pos: above
+          title_size: 7.0
+          title_bold: false
+          frame: region
+          gap: 4
+          body:
+            - {id: pg, text: "Postgres", role: memory}
+            - {id: vec, text: "Vector DB", role: memory}
+            - {id: obj, text: "Object Store", role: memory}
+      - group:
+          id: ext
+          title: "Third-party"
+          title_pos: above
+          title_size: 7.0
+          title_bold: false
+          frame: region
+          gap: 4
+          body:
+            - {id: llm, text: "LLM Provider", role: aux}
+            - {id: oauth, text: "OAuth / Email", role: aux}
+
+edges:
+  - {from: clients, to: edge, color: grey.deep}
+  - {from: edge, to: services, color: orange.deep, label: "requests", lw: box}
+  - {from: services, to: resources, color: grey.deep,
+     label: "read/write · calls", lw: box}
+
+legend:
+  corner: sw
+  dir: row
+  items:
+    - {text: "client path", kind: arrow, color: grey.deep}
+    - {text: "core path", kind: arrow, color: orange.deep}
+    - {text: "state", kind: swatch, color: red.light}
+    - {text: "external", kind: swatch, color: teal.pale}
+
+caption: >-
+  \textbf{Four services, one state layer.} Clients reach the core through an
+  edge and identity layer; the services read and write our own state and call
+  third-party services. The bold service is the one L2 opens up.

@@ -1,0 +1,98 @@
+# System architecture / dependency diagram —— answers "which technical components make up this system, and who depends on whom"
+#
+# When to use: when designing an agent system / middle platform / data platform, make clear "what parts compose it and the
+# dependencies between components" (single diagram); if you want a multi-level L0–L3 product story, go to references/roadmap-workflow.md.
+#
+# Usage: copy this file as your spec, change titles and labels, keep the layered structure and arrow direction rules.
+#   - Each column is one layer: entry → orchestration → capability → data & infrastructure
+#   - Arrow A → B means "A calls/depends on B" (state the direction convention in legend and caption, consistent across the diagram)
+#   - Own/differentiating components use role: core (may set bold: true); external dependencies aux; state/data memory;
+#     infrastructure neutral; entry input; output output
+#   - First list the components (one technology/system per box, no sentences), then connect edges; each edge expresses one relationship
+#   - Use dash + caption for cyclic dependencies or async relationships; do not mix them into a synchronous call line
+
+figure:
+  id: system-architecture
+  venue: generic
+  width: 720
+  font: helvetica
+  type_scale: 1.1
+
+layout: row
+gap: 14
+
+panels:
+  - id: entry
+    title: "Entry / Interaction"
+    frame: dashed
+    body:
+      - {id: user, text: "User / Caller", role: input}
+      - {id: channel, text: "Session Entry / API", role: input}
+
+  - id: orchestration
+    title: "Orchestration Layer"
+    frame: solid
+    frame_color: orange.deep
+    fill: orange.pale
+    body:
+      - {id: planner, text: "Task Planner", role: core, bold: true}
+      - {id: orchestrator, text: "Execution Orchestrator", role: core}
+      - {id: router, text: "Intent Routing / Guardrails", role: core}
+
+  - id: capability
+    title: "Capability Layer"
+    frame: dashed
+    body:
+      - {id: llm, text: "LLM Inference", role: aux}
+      - {id: skills, text: "Skills / Skill Library", role: encoder}
+      - {id: tools, text: "Tool Registry", role: encoder}
+      - {id: memory, text: "Memory", role: memory}
+      - {id: rag, text: "Retrieval RAG", role: encoder}
+
+  - id: resources
+    title: "Data & Infrastructure"
+    frame: dashed
+    body:
+      - group:
+          id: state
+          title: "Own State"
+          title_pos: above
+          title_size: 7.0
+          title_bold: false
+          frame: region
+          gap: 4
+          body:
+            - {id: vec, text: "Vector DB", role: memory}
+            - {id: db, text: "Session / Business DB", role: memory}
+      - group:
+          id: infra
+          title: "External & Runtime"
+          title_pos: above
+          title_size: 7.0
+          title_bold: false
+          frame: region
+          gap: 4
+          body:
+            - {id: gateway, text: "Model Gateway / External API", role: aux}
+            - {id: sandbox, text: "Sandbox / Runtime", role: neutral}
+            - {id: obs, text: "Logs / Tracing / Evaluation", role: neutral}
+
+edges:
+  - {from: entry, to: orchestration, color: orange.deep, label: "request", lw: box}
+  - {from: orchestration, to: capability, color: orange.deep, label: "call", lw: box}
+  - {from: capability, to: resources, color: grey.deep, label: "depends on", lw: box}
+
+legend:
+  corner: sw
+  dir: row
+  items:
+    - {text: "call / dependency (A → B: A depends on B)", kind: arrow, color: orange.deep}
+    - {text: "request / data flow", kind: arrow, color: grey.deep}
+    - {text: "own core", kind: swatch, color: orange.light}
+    - {text: "external dependency", kind: swatch, color: teal.pale}
+    - {text: "state / data", kind: swatch, color: red.light}
+
+caption: >-
+  \textbf{The orchestration layer drives the capability layer, and the capability layer depends on data and infrastructure.} Arrow A → B means A calls or depends on B;
+  dashed lines indicate async operations or data reads/writes. First answer "what components compose it", then use edges to explain dependencies and directions between components;
+  own core and external dependencies use different colors to make boundaries and replacement points easy to see.

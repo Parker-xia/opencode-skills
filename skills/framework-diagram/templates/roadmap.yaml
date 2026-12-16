@@ -1,0 +1,56 @@
+# The roadmap index. This is NOT a figure spec and is never rendered.
+# It is the manifest that check_levels.py and render_roadmap.py read.
+#
+# Copy it next to your level specs. One `kind: zoom` root, one drill-down chain,
+# one optional `kind: phases` view. Every zoom level needs a claim; the claim is
+# the sentence a reader should remember if they only read the title.
+#
+# parent:  {level: <id>, id: <node id in that level>}   null for the root
+# zoom_into: node ids in THIS level that a lower level opens up
+# spec: relative to this file
+
+title: "Product / technical roadmap"
+one_liner: "One sentence: what it is, who it serves, why it is different."
+
+levels:
+  - id: L0
+    kind: zoom
+    title: "Product context"
+    spec: l0-context.yaml
+    claim: "Who uses it, what they touch, which capability creates the value, what it depends on."
+    parent: null
+    zoom_into: [engine]
+
+  - id: L1
+    kind: zoom
+    title: "System architecture"
+    spec: l1-architecture.yaml
+    claim: "Which services exist, who calls whom, and where state lives."
+    parent: {level: L0, id: engine}
+    zoom_into: [query]
+
+  - id: L2
+    kind: zoom
+    title: "Critical pipeline"
+    spec: l2-pipeline.yaml
+    claim: "How the critical subsystem runs, where it fails, and which step is hard."
+    parent: {level: L1, id: query}
+    zoom_into: [step2]
+
+  # L3 is optional: only where the choice is contested or risky
+  # (build-vs-buy, model choice, latency budget, data contract).
+  - id: L3
+    kind: zoom
+    title: "Module detail"
+    spec: l3-detail.yaml
+    claim: "The interface, the real components, the hard step, and the numbers."
+    parent: {level: L2, id: step2}
+
+  # The phased plan is an orthogonal view, not a drill-down. It may be a second
+  # root. Drop it if the user only wants architecture.
+  - id: P
+    kind: phases
+    title: "Phased plan"
+    spec: phases.yaml
+    claim: "Each phase buys down one risk; the last column is deliberately out of scope."
+    parent: null
